@@ -1,0 +1,243 @@
+
+
+/* 全体のデザイン */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", "Yu Gothic", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  padding: 50px 20px;
+
+  color: #52618e;
+
+  /* 淡い水色とラベンダーの背景 */
+  background:
+    radial-gradient(circle at 10% 15%, #ffffff 0 4%, transparent 20%),
+    radial-gradient(circle at 90% 80%, #ffffff 0 5%, transparent 22%),
+    linear-gradient(135deg, #dceaff, #e9e4ff, #e5f3ff);
+}
+
+/* ToDo全体のカード */
+.app {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 38px;
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 35px rgba(115, 139, 200, 0.18);
+}
+
+/* タイトル */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.app-icon {
+  width: 48px;
+  height: 48px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 42px;
+  letter-spacing: 3px;
+  color: #718bd2;
+}
+
+/* 入力フォーム */
+.todo-form {
+  padding: 22px;
+  margin: 25px 0 35px;
+  border-radius: 22px;
+  background: #f5f7ff;
+}
+
+.todo-form label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #687eb8;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 2px solid #d4ddff;
+  border-radius: 18px;
+  outline: none;
+  font-size: 15px;
+  background: white;
+  color: #52618e;
+}
+
+.form-row input:focus {
+  border-color: #91a9ed;
+  box-shadow: 0 0 0 3px #e7edff;
+}
+
+.form-row button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #91b5f4, #8795e0);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.form-row button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(120, 145, 220, 0.25);
+}
+
+/* 一覧の見出し */
+.section-heading {
+  margin-top: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e0e7ff;
+}
+
+h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #718bd2;
+}
+
+/* ToDoリスト */
+.todo-list {
+  padding: 0;
+  margin: 18px 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(120, 145, 200, 0.10);
+  transition: 0.2s;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+}
+
+/* チェックボックス */
+.todo-item input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  accent-color: #829ce5;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ToDoの文字 */
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  color: #56648e;
+}
+
+.completed .todo-text {
+  text-decoration: line-through;
+  color: #aeb5cc;
+}
+
+/* 削除ボタン */
+.delete-button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 15px;
+  background: #fce8f1;
+  color: #d77caa;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.delete-button:hover {
+  background: #f8d5e5;
+}
+
+/* ToDoがないとき */
+.empty-message {
+  padding: 25px;
+  text-align: center;
+  color: #9ba9d0;
+  background: #f8f9ff;
+  border-radius: 18px;
+}
+
+.empty-message[hidden] {
+  display: none;
+}
+
+/* フッター */
+footer {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #e5eaff;
+  text-align: center;
+  font-size: 12px;
+  color: #a0acd0;
+}
+
+/* スマホ対応 */
+@media (max-width: 500px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .app {
+    padding: 22px 16px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-row button {
+    padding: 13px;
+  }
+
+  .todo-item {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .todo-text {
+    font-size: 14px;
+  }
+
+  .delete-button {
+    padding: 8px 10px;
+  }
+}
